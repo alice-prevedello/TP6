@@ -78,4 +78,11 @@ class TicketMachineTest {
 		int refundAmount = machine.refund();
 		assertEquals(100, refundAmount, "Le montant remboursé est incorrect");
 	}
+	@Test
+	//S8 : refund() remet la balance à zéro
+	void refundPutBalanceToZero(){
+		machine.insertMoney(PRICE);
+		machine.refund();
+		assertEquals(0,machine.getBalance());
+	}
 }

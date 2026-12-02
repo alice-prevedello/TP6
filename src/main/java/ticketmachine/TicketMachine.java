@@ -72,8 +72,10 @@ public class TicketMachine {
 	 * @return the balance
 	 */
 	public int refund() {
-		System.out.println("Je vous rends : " + balance + " centimes");
-		return balance;
+		int amountToRefund = balance;
+		balance = 0;
+		System.out.println("Je vous rends : " + amountToRefund + " centimes");
+		return amountToRefund;
 	}
 
 	/**

@@ -52,7 +52,7 @@ class TicketMachineTest {
 		// THEN : l'impression réussit
 		assertTrue(printed, "Le ticket doit s'imprimer quand le montant est suffisant");
 	}
-		@Test
+	@Test
 	//S5 :  Quand on imprime un ticket la balance est décrémentée du prix du ticket
 	void decreaseBalance(){
 		//Given : Machine vide, prix 50ctm
@@ -62,5 +62,20 @@ class TicketMachineTest {
 		//Then : Reste 1 ctm
 		assertEquals(1,machine.getBalance(), "Ne decremente pas bien la balance");
 	}
-
+	@Test
+	//S6 :  le montant collecté est mis à jour quand on imprime un ticket (pas avant)
+	void updateTotalMontant(){
+		int total=machine.getTotal();
+		machine.insertMoney(PRICE);
+		assertEquals(machine.getTotal(), total );
+		machine.printTicket();
+		assertEquals(total+PRICE,machine.getTotal(), "Le total ne se met pas a jour");
+	}
+	@Test
+	// S7 : refund() rend correctement la monnaie
+	void refundReturnsCorrectAmount() {
+		machine.insertMoney(100);
+		int refundAmount = machine.refund();
+		assertEquals(100, refundAmount, "Le montant remboursé est incorrect");
+	}
 }
